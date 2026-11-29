@@ -59,6 +59,24 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
 - [ ] Internal linking (hub/related/blog-index) wire kiya?
 - [ ] Plan user ko dikhaya likhne se pehle (naye major content ke liye)?
 
+## Schema / AI-SEO corrections (from SEO-Skills repo audit, 2026-11-29)
+
+- **FAQPage schema no longer earns Google rich results** (Google retired this May 7, 2026, docs
+  pulled June 2026). Keep FAQ schema anyway — it still helps AI engines (ChatGPT, Perplexity,
+  Claude) extract Q&A — but never claim or expect a Google rich snippet from it again.
+- **HowTo rich results were retired Sept 2023** — don't implement HowTo schema expecting a rich
+  result either.
+- **Never add AggregateRating/Review schema without real, verified review data** (e.g. actual
+  Google Business Profile rating/count). Fabricating stars from testimonials alone is explicitly
+  against guidance — this is correctly NOT implemented yet on this site.
+- **Every page should have:** a visible "Last updated: [date]" a reader can actually see (not
+  just `og:updated_time` in meta, which is invisible to readers and barely helps AI freshness
+  signals), and some form of author/reviewer attribution (e.g. "Reviewed by [name/role]") — both
+  currently missing across the 6 core service pages as of this audit.
+- robots.txt should stay a single wildcard `User-agent: *` allow rule (current state is correct)
+  so AI search-discovery bots (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`) aren't
+  silently blocked.
+
 ## History / context notes
 
 - Business: Hobart, **Indiana, USA** appliance repair (confirmed by user — NOT a mistake; original
