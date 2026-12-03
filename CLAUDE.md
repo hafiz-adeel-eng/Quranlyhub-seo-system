@@ -77,6 +77,23 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
   so AI search-discovery bots (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`) aren't
   silently blocked.
 
+## Elementor technical gotcha (discovered 2026-12-03, dishwasher page rewrite)
+
+- **This WordPress install has an external persistent object cache + Elementor's own
+  per-post `_elementor_element_cache` postmeta.** Editing `_elementor_data` directly via PHP and
+  only deleting `_elementor_css` + `wp_cache_flush()` + LiteSpeed purge is **not enough** —
+  newly-added/edited elements can silently disappear from the live render (while still showing
+  correctly in the raw `_elementor_data` and even in generated CSS) because the stale per-element
+  HTML cache serves old output. **Always also run `delete_post_meta($id,'_elementor_element_cache')`
+  and `clean_post_cache($id)`** after any direct `_elementor_data` edit, before declaring it live
+  and before verification.
+- **Never hand-write `\/` inside a PHP double-quoted string to represent a slash.** PHP has no
+  such escape — `\\/ ` literally becomes a backslash character followed by a slash in the string,
+  which then shows up as broken `<\/strong>`-style tags in the actual rendered HTML. Just write a
+  plain `/`; PHP strings never need it escaped. (This bug shipped once on the dishwasher page's
+  "Common Dishwasher Problems" list before being caught and fixed the same session — always scan
+  freshly-written editor HTML for literal `\/` before/after confirming a rewrite is live.)
+
 ## History / context notes
 
 - Business: Hobart, **Indiana, USA** appliance repair (confirmed by user — NOT a mistake; original
