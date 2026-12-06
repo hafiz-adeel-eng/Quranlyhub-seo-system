@@ -73,9 +73,11 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
   just `og:updated_time` in meta, which is invisible to readers and barely helps AI freshness
   signals), and some form of author/reviewer attribution (e.g. "Reviewed by [name/role]") — both
   currently missing across the 6 core service pages as of this audit.
-- robots.txt should stay a single wildcard `User-agent: *` allow rule (current state is correct)
-  so AI search-discovery bots (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`) aren't
-  silently blocked.
+- robots.txt should stay a single `User-agent: *` block (not split per-bot) so AI search-discovery
+  bots (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`) aren't silently blocked from real
+  content. **Targeted `Disallow` lines for non-content URL patterns (RSS feeds, internal search)
+  inside that same block are fine and were added 2026-12-06** to stop GSC "Crawled – currently not
+  indexed" crawl-budget waste — see the robots.txt entry below.
 
 ## Elementor technical gotcha (discovered 2026-12-03, dishwasher page rewrite)
 
@@ -93,6 +95,54 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
   plain `/`; PHP strings never need it escaped. (This bug shipped once on the dishwasher page's
   "Common Dishwasher Problems" list before being caught and fixed the same session — always scan
   freshly-written editor HTML for literal `\/` before/after confirming a rewrite is live.)
+
+## GSC Coverage / crawl-budget fixes (2026-12-06)
+
+- **Why WordPress keeps generating `/feed/` URLs:** every post, page, category/tag archive, and
+  the site root automatically get an RSS feed endpoint (`.../feed/`), plus `/comments/feed/` and
+  the OpenSearch template URLs (`/?s={search_term_string}`, `/search/{search_term_string}/`).
+  This is core WordPress behavior (`<link rel="alternate" type="application/rss+xml">` in
+  `<head>`), not a bug and not something content edits fix. Google correctly does NOT index these
+  (shows as "Crawled – currently not indexed" in GSC Index Coverage — 41 pages on 2026-12-06,
+  confirmed via Coverage Drilldown export to be 100% `/feed/` + search-template URLs). Not a
+  content/ranking problem, but still wastes crawl budget since Googlebot keeps re-fetching them.
+- **Fix applied:** added targeted `Disallow` lines to robots.txt (via Rank Math's
+  `general.robots_txt_content` setting — `RankMath\Helper::update_all_settings($general, null,
+  null)` with the full existing `general` array plus this key set, NOT a raw option overwrite,
+  so other Rank Math general settings aren't wiped) inside the existing single `User-agent: *`
+  block:
+  ```
+  Disallow: /feed/
+  Disallow: /*/feed/
+  Disallow: /comments/feed/
+  Disallow: /?s=
+  Disallow: /search/
+  ```
+  This does not block AI search bots from any real content page — feeds/search were never
+  citable content. If a future audit flags "robots.txt blocking content," check these lines
+  are still scoped to feeds/search only, not expanded.
+- **Caching gotcha (same family as the Elementor one below):** after changing Rank Math's virtual
+  robots.txt, the plain `/robots.txt` response kept serving the OLD content even after
+  `wp_cache_flush()` + `LiteSpeed\Purge::purge_all()` + deleting `wp-content/litespeed/*`. There
+  is a THIRD cache layer here beyond WordPress object cache and LiteSpeed's local app cache: a
+  **Hostinger edge/CDN cache (`x-hcdn-cache-status` response header, server `hcdn`)** sitting in
+  front of LiteSpeed, serving a very long `max-age` (~5.6 days) for root-level static-like URLs
+  like `/robots.txt`. It does eventually pick up a LiteSpeed purge, but not instantly — a
+  cache-busting query string (`?nocache=<rand>`) proves the origin already has the correct
+  content while the edge is still stale, and a plain re-fetch a few seconds later (after
+  `purge_all()` + litespeed dir delete) comes back correct with `x-litespeed-cache: miss`. When
+  verifying any change that touches a root-level/virtual WordPress endpoint (robots.txt,
+  sitemap.xml, etc.), check `x-hcdn-cache-status` too, not just LiteSpeed's own header, and allow
+  a few seconds + a retry before concluding a fix didn't take effect.
+- **Real 404s found via Rank Math's 404 Monitor** (`wp_rank_math_404_logs` table, ability
+  `rank-math/get-404-logs`) on the same date: `oven-making-noise-heres-whats-it-means`,
+  `dryer-making-noise-heres-what-it-means`, `same-day-appliance-repair-hobart-2` — all stale/typo
+  slug variants of real published posts. Fixed with 301 redirects added via
+  `RankMath\Redirections\Redirection::from([...])->save()` (not a raw table insert, so the
+  redirections cache table stays in sync). Most of the rest of the 404 log is bot/scanner noise
+  (`.well-known/*`, `vendor/phpunit/*`, and dozens of out-of-area `appliance-repair-<city>-<state>`
+  probes for cities this business doesn't serve) — ignore, don't build pages for those cities
+  (business-scope discipline, rule #11).
 
 ## History / context notes
 
