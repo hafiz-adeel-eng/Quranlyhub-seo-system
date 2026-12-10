@@ -79,6 +79,29 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
   inside that same block are fine and were added 2026-12-06** to stop GSC "Crawled – currently not
   indexed" crawl-budget waste — see the robots.txt entry below.
 
+## CRITICAL: `update_post_meta()` corrupts `_elementor_data` on this install (found 2026-12-10)
+
+- **Never call `update_post_meta($id, '_elementor_data', $json)` (or `add_post_meta`) on this
+  site.** Elementor registers `_elementor_data` via `register_post_meta()` with
+  `sanitize_callback => sanitize_elementor_data`, and that callback mangles the string on write:
+  it strips the backslash from `\"`, `\n`, and `\uXXXX` escape sequences inside any inline
+  `<script>`/`<style>` HTML-widget content (while leaving `\/` alone), turning valid embedded
+  JSON-LD/JS into invalid JSON — the save silently "succeeds" but the stored `_elementor_data`
+  becomes unparseable (`json_decode` → syntax error) and the live page keeps serving the last
+  good cached render until that cache is cleared, at which point it can start rendering broken/
+  truncated content. This happened on 2026-12-10 across 5 of the 6 core service pages (fridge,
+  washer, oven, dryer, vacuum) in one edit pass and had to be recovered from each post's most
+  recent pre-edit `wp_posts` revision row (`SELECT meta_value FROM wp_postmeta WHERE
+  post_id=<revision_id> AND meta_key='_elementor_data'` — revisions keep their own copy, found
+  via `SELECT ID FROM wp_posts WHERE post_parent=<id> AND post_type='revision' ORDER BY ID DESC
+  LIMIT 1`).
+  **Always write `_elementor_data` with a raw, direct query instead:**
+  `$wpdb->update($wpdb->postmeta, ['meta_value' => $json], ['post_id' => $id, 'meta_key' =>
+  '_elementor_data'])` — this bypasses the meta API's sanitize callback entirely and is the only
+  save path confirmed safe on this install. After any such write, immediately re-read the row
+  and run `json_decode()` on it to confirm it is still valid JSON before doing anything else
+  (cache clearing, declaring the edit live, etc.) — don't just trust that the write succeeded.
+
 ## Elementor technical gotcha (discovered 2026-12-03, dishwasher page rewrite)
 
 - **This WordPress install has an external persistent object cache + Elementor's own
