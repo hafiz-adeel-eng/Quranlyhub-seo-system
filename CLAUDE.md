@@ -175,12 +175,12 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
   guarantee" wording was kept, only the specific "12-month" number was removed. **Do not reintroduce
   a specific guarantee duration in new content going forward** — use generic guarantee/warranty
   language without a number unless the user explicitly asks for one.
-- **Exception, deliberately left alone, needs user confirmation before touching:** the Terms of
-  Service page (`/terms-of-service/`, post 552) still states "backed by our 12-month guarantee on
-  parts and labour" under its "Our Guarantee" clause. This is the actual legal/contractual term, not
-  marketing copy — removing the number there would leave the binding guarantee term undefined rather
-  than just unmentioned. Don't edit it without being asked specifically, since it's a legal-content
-  decision, not an SEO one.
+- **Terms of Service** (`/terms-of-service/`, post 552, plain Gutenberg `post_content` — no
+  `_elementor_data`, edit via normal `wp_update_post()`) was initially left alone since its "Our
+  Guarantee" clause is the actual legal/contractual term, not marketing copy — flagged to the user
+  first. User confirmed on 2026-12-10 to remove the number there too: now reads "backed by our
+  guarantee on parts and labour for the specific fault repaired" (no duration stated). Site-wide
+  "12-month" sweep is now fully complete, including this page.
 - **New page / schema gotcha confirmed while doing this sweep:** a handful of blog posts (post IDs
   578, 817, 832, 854, 855, 856, 857 as of this date) carry their OWN schema via Rank Math's native
   schema meta boxes (`rank_math_schema_Service`, `rank_math_schema_FAQPage` — stored as plain PHP
