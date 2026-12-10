@@ -167,6 +167,32 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
   probes for cities this business doesn't serve) — ignore, don't build pages for those cities
   (business-scope discipline, rule #11).
 
+## Standing content rule: no specific warranty/guarantee duration claims (2026-12-10)
+
+- **User removed all "12-month guarantee"/"12-month warranty" duration claims site-wide** (homepage,
+  6 core service pages, 13 city pages incl. Charlestown, contact/book-online, several blog guides,
+  and the native Rank Math `Service`/`FAQPage` schema on a few posts) — generic "guarantee"/"repair
+  guarantee" wording was kept, only the specific "12-month" number was removed. **Do not reintroduce
+  a specific guarantee duration in new content going forward** — use generic guarantee/warranty
+  language without a number unless the user explicitly asks for one.
+- **Exception, deliberately left alone, needs user confirmation before touching:** the Terms of
+  Service page (`/terms-of-service/`, post 552) still states "backed by our 12-month guarantee on
+  parts and labour" under its "Our Guarantee" clause. This is the actual legal/contractual term, not
+  marketing copy — removing the number there would leave the binding guarantee term undefined rather
+  than just unmentioned. Don't edit it without being asked specifically, since it's a legal-content
+  decision, not an SEO one.
+- **New page / schema gotcha confirmed while doing this sweep:** a handful of blog posts (post IDs
+  578, 817, 832, 854, 855, 856, 857 as of this date) carry their OWN schema via Rank Math's native
+  schema meta boxes (`rank_math_schema_Service`, `rank_math_schema_FAQPage` — stored as plain PHP
+  arrays via normal `update_post_meta()`, safe to edit directly, NOT subject to the `_elementor_data`
+  corruption bug above) rather than the hand-written `<script type="application/ld+json">` HTML
+  widget used on the 6 core service pages + 13 city pages. When auditing/fixing schema or marketing
+  copy site-wide, check BOTH mechanisms — a text match in `_elementor_data` alone will miss these.
+  Also present on many posts: a `_hac_precomp_<date>` postmeta key that is NOT rendered on the live
+  page (looks like a backup/precompute snapshot) — a text match there is a false positive; always
+  verify with a live cache-busted `wp_remote_get` fetch, not just a DB `LIKE` search, before
+  concluding a page still has/lacks something.
+
 ## History / context notes
 
 - Business: Hobart, **Indiana, USA** appliance repair (confirmed by user — NOT a mistake; original
