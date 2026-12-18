@@ -193,6 +193,45 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
   verify with a live cache-busted `wp_remote_get` fetch, not just a DB `LIKE` search, before
   concluding a page still has/lacks something.
 
+## GE Dishwasher page added + blog schema system documented (2026-12-18)
+
+- **Request was "write pages for commercial/relevant keywords from GSC if they fit our service."**
+  Checked the real GSC query list (24h export) against the existing brand × appliance-type matrix
+  (Bosch, Miele, KitchenAid, Electrolux, Whirlpool, GE, LG, Frigidaire, Samsung, Maytag, Sub-Zero
+  across fridge/washer/dryer/oven/dishwasher — one post per existing combo) instead of writing
+  pages for every query blindly. Out-of-scope queries ignored per rule #11 and the existing
+  business-scope precedent: `crownline repair` (a boat brand, not an appliance), `clogged drain
+  hobart` (plumbing), `247 commercial hvac repairs hobart` (HVAC noise, same pattern as earlier
+  audits). Almost every in-scope query already had a matching page (vacuum, washer, dryer, fridge,
+  commercial laundry — already strengthened the same day). **The one genuine, validated gap:**
+  `ge dishwasher repair near me` (position 12 even without a dedicated page) — GE has
+  fridge/washer/dryer brand pages but no dishwasher one, unlike Bosch/Miele/KitchenAid/Electrolux
+  which are dishwasher-only or dishwasher-inclusive. Built `ge-dishwasher-repair-hobart` (post
+  1008) matching the exact sibling template/length (~300 words: quick-answer intro, common-faults
+  list linking to the generic troubleshooting guides, a "why brand-specific experience matters"
+  paragraph, 2-question FAQ) with real GE-specific facts (C-series/F-series fault codes, the
+  floor-protect leak-detection lockout, shared-disposer drain line) pulled from a web search, not
+  invented. Did **not** speculatively build the other ~30 theoretical brand×type gaps (e.g. Bosch
+  fridge, Frigidaire washer) since none showed actual search demand — per the programmatic-seo
+  skill referenced below: "Quality over quantity... Over-generation: creating pages with no search
+  demand" is a named anti-pattern, not a target to fill in.
+- **Reusable reference repo:** `hafiz-adeel-eng/SEO-Skills-` on GitHub (public, read-only clone at
+  `/home/user/hafiz-adeel-eng/seo-skills-`) has a `skills/programmatic-seo/SKILL.md` worth
+  re-reading before any future keyword-cluster/page-building request — it's the same "validate
+  demand, quality over quantity, avoid over-generation" discipline this site already follows.
+- **How the brand-guide blog posts (Bosch/Miele/GE/etc., category "Appliance Repair Tips") actually
+  get their schema — read `wp-content/novamira-sandbox/hac-blog.php` before touching any of
+  these:** they are plain Gutenberg/classic `post` type (no `_elementor_data`, so none of the
+  Elementor corruption/cache gotchas above apply — normal `update_post_meta()`/`wp_update_post()`
+  is fine). Article + BreadcrumbList + FAQPage JSON-LD is generated **automatically** by a
+  `wp_head` hook in that file for every published `post`; FAQPage specifically comes from the
+  `hac_faq` postmeta (a plain array of `['q'=>..., 'a'=>...]` pairs) — set that meta and the
+  schema appears with no manual JSON-LD writing needed. Required meta for a new one of these:
+  `rank_math_title`, `rank_math_description`, `rank_math_focus_keyword`, `hac_faq`, and
+  `post_category => [3]` (the "Appliance Repair Tips" category id). Also link the new post from
+  the relevant row/FAQ of the **brand hub page** (`appliance-brand-repairs-hobart`, post 553) so it
+  isn't orphaned — that page's table + FAQ list every brand×appliance-type guide that exists.
+
 ## History / context notes
 
 - Business: Hobart, **Indiana, USA** appliance repair (confirmed by user — NOT a mistake; original
