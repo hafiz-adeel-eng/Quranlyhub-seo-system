@@ -297,6 +297,24 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
   template to follow any time a service area has 2+ near-synonymous terms: one hub page, audit
   which term is under-covered, fill the gap at FAQ level rather than forking a new page.
 
+## Washer/dishwasher term audits (2026-12-19, same "one hub page" pattern as fridge/freezer)
+
+- **Washer page (post 19):** audited "washing machine" (35), "washer" (35), "laundry" (4) —
+  already strong (H1 says both "Washing Machine & Washer"), and the 4 "laundry" mentions are all
+  generic body-copy usage ("your laundry", "laundry floor"), not a distinct missed search intent
+  — residential shoppers say "washer"/"washing machine" repair, not "laundry repair"; that term
+  only has real demand in the *commercial* context, already served by the separate commercial
+  laundry page. **No gap found, nothing changed.**
+- **Dishwasher page (post 21):** audited "dishwasher" (86, very strong) vs "dish washer"/"dish
+  machine" (0). Low but real demand existed for the latter (`hobart dish machine repair`, 1
+  impression in the Dec 19 export) so added one supporting FAQ ("Is a dish machine the same as a
+  dishwasher?") to the visible accordion `1a955cf` and schema `602daf8`, same light-touch pattern
+  as the freezer and dish-machine-style terminology fixes above — title/meta untouched.
+- **General pattern now established for "does X page need a dedicated page for term Y":** check
+  real mention counts for every synonym/variant in the page's `_elementor_data`, check whether the
+  gap (if any) reflects a real distinct search intent or just generic phrasing, and if real but
+  low-volume, close it with a small supporting FAQ rather than a new page or a title/H1 change.
+
 ## History / context notes
 
 - Business: Hobart, **Indiana, USA** appliance repair (confirmed by user — NOT a mistake; original
