@@ -275,7 +275,8 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
   brand (Crownline Boats, West Frankfort, Illinois) — unrelated to appliance repair, correctly
   ignored every time it's appeared in Search Console exports.
 - Same supporting-only treatment applied to `oven mechanic near me` on the oven page (post 20,
-  FAQ `fe2a1c0` + schema `c431da1`) — title/meta/focus_keyword untouched, FAQ-only.
+  FAQ `fe2a1c0` + schema `c431da1`) and `dishwasher mechanic near me` on the dishwasher page
+  (post 21, FAQ `1a955cf` + schema `602daf8`) — title/meta/focus_keyword untouched, FAQ-only.
 
 ## History / context notes
 
