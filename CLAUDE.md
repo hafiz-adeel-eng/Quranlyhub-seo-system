@@ -232,6 +232,35 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
   the relevant row/FAQ of the **brand hub page** (`appliance-brand-repairs-hobart`, post 553) so it
   isn't orphaned — that page's table + FAQ list every brand×appliance-type guide that exists.
 
+## Vacuum/washer H1/meta retargeted + sitewide telephone-schema bug closed (2026-12-19)
+
+- **Request was "look at the 7-day GSC export, find the highest-impression in-scope queries not
+  at #1, and target them in the relevant existing pages' H1/H2/meta" (not build new pages).**
+  Out-of-scope noise ignored again (ac/furnace/hvac/electrical/clogged-drain queries — same
+  pattern as every prior audit). Two real, high-value gaps found and fixed:
+  - **Vacuum page (post 23) title/meta was "Small Appliance Repair Near Me"** — did not mention
+    vacuum, Dyson or Shark at all, despite ~60 combined impressions that week across
+    Dyson/Shark/vacuum query variants (the single biggest opportunity in the export). Retitled to
+    "Vacuum Repair Near Me | Dyson & Shark | Hobart IN", description/focus keyword rewritten to
+    match, H2 `6074eb9` renamed "Dyson & Shark Vacuum Repair Near Me" (was Dyson-only), added a
+    matching Shark FAQ entry (visible content + the hand-written JSON-LD schema, which was also
+    out of sync with 2 FAQ entries already live in the accordion).
+  - **Washer page (post 19) H1/title said "Washer Repair" only** — `hobart washing machine
+    repair` (17 impressions, position 26) doesn't exact-match. H1 and title both now read
+    "Washing Machine & Washer Repair" / "Washing Machine Repair Hobart, IN" to cover both phrasings
+    without dropping the existing "washer" targeting.
+  - **Declined to act on two queries, flagged instead of implementing:** `$50 appliance repair
+    near me today` / `$99 washing machine repair near me` (a specific price point would be
+    fabricated — data honesty, rule #12, unless the user confirms a real flat-rate figure) and
+    `bosch authorized repair near me` (no evidence this business holds authorized-dealer status
+    for any brand — don't claim it without verification).
+  - **While fixing the vacuum page's Service schema, found and fixed the same `telephone` field
+    bug documented in the dishwasher-page session** (the JSON-LD `provider.telephone` was set to
+    the booking *email* address instead of the phone number) on this one remaining page. Then did
+    a sitewide regex sweep (`"telephone"\s*:\s*"bookings@` across every published page/post's
+    `_elementor_data`) and confirmed zero other live pages still have it — don't reintroduce this
+    when copying/adapting a page's schema block for a new page.
+
 ## History / context notes
 
 - Business: Hobart, **Indiana, USA** appliance repair (confirmed by user — NOT a mistake; original
