@@ -274,6 +274,8 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
 - Also confirmed `crownline repair` (recurring GSC noise flagged in earlier audits) is a powerboat
   brand (Crownline Boats, West Frankfort, Illinois) — unrelated to appliance repair, correctly
   ignored every time it's appeared in Search Console exports.
+- Same supporting-only treatment applied to `oven mechanic near me` on the oven page (post 20,
+  FAQ `fe2a1c0` + schema `c431da1`) — title/meta/focus_keyword untouched, FAQ-only.
 
 ## History / context notes
 
