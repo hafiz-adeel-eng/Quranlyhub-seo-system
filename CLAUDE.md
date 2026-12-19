@@ -284,6 +284,18 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
   whether it gets H1/H2-level prominence or FAQ-only "supporting" placement based on what serves
   lead capture best — only hold back to FAQ-only when the user explicitly says a term is
   "supporting"/secondary; otherwise use judgment rather than defaulting to the lighter touch.**
+- **Fridge/freezer/refrigerator: one hub page, not three** — user asked whether these three terms
+  need dedicated separate pages. Answer given and accepted: no — "fridge" and "refrigerator" are
+  the same appliance/intent (already both covered via H1 "Refrigerator Repair..." + FAQ tabs using
+  "fridge"), and real demand for standalone/chest freezer specifically has been consistently low in
+  GSC exports (e.g. "freezer servicing" = 1 impression). Splitting into separate pages would be
+  cannibalizing duplicate content against rule #9. Audited the existing page (post 18) instead:
+  "freezer" was present in body copy/intro/signs-list and linked to its own troubleshooting guide,
+  but had no dedicated H2 or FAQ of its own (the one freezer-related FAQ tab was about *commercial*
+  units). Added a standalone/chest-freezer FAQ entry (visible accordion `22c12dd` + schema
+  `e2c465c`) and `freezer repair hobart` to the focus keyword list to round it out — this is the
+  template to follow any time a service area has 2+ near-synonymous terms: one hub page, audit
+  which term is under-covered, fill the gap at FAQ level rather than forking a new page.
 
 ## History / context notes
 
