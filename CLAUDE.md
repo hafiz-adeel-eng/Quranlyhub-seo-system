@@ -277,6 +277,13 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
 - Same supporting-only treatment applied to `oven mechanic near me` on the oven page (post 20,
   FAQ `fe2a1c0` + schema `c431da1`) and `dishwasher mechanic near me` on the dishwasher page
   (post 21, FAQ `1a955cf` + schema `602daf8`) — title/meta/focus_keyword untouched, FAQ-only.
+- `fridge mechanic near me` (added 2026-12-10, before this "supporting-only" distinction existed)
+  is more prominent than the others — it's an H2 heading as well as an FAQ entry. User confirmed
+  2026-12-19 this is fine left as-is (more prominent placement helps lead capture, not a problem
+  to fix for consistency's sake) and gave standing discretion: **going forward, decide per keyword
+  whether it gets H1/H2-level prominence or FAQ-only "supporting" placement based on what serves
+  lead capture best — only hold back to FAQ-only when the user explicitly says a term is
+  "supporting"/secondary; otherwise use judgment rather than defaulting to the lighter touch.**
 
 ## History / context notes
 
