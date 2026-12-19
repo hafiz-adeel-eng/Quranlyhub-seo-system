@@ -261,6 +261,20 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
     `_elementor_data`) and confirmed zero other live pages still have it — don't reintroduce this
     when copying/adapting a page's schema block for a new page.
 
+## "Tumble dryer" added as a supporting term only, not a main keyword (2026-12-19)
+
+- User asked to add "Tumble Dryer Repairs" as a service, then clarified mid-task: **not as a main
+  keyword, only supporting.** On the dryer page (post 22), title/meta description/focus_keyword
+  were reverted to stay "dryer repair"/"clothes dryer repair" only (the main target, unchanged
+  from before); "tumble dryer" was kept only as (a) a parenthetical in the hero subtitle body text
+  and (b) a dedicated FAQ Q&A ("Do you repair tumble dryers in Hobart?") in both the visible
+  accordion and the FAQPage JSON-LD schema. **General rule going forward:** when a term is
+  explicitly flagged as "supporting" rather than a primary target, it belongs in FAQ/body copy
+  only — never in title, meta description, H1, or H2, which are reserved for the main keyword set.
+- Also confirmed `crownline repair` (recurring GSC noise flagged in earlier audits) is a powerboat
+  brand (Crownline Boats, West Frankfort, Illinois) — unrelated to appliance repair, correctly
+  ignored every time it's appeared in Search Console exports.
+
 ## History / context notes
 
 - Business: Hobart, **Indiana, USA** appliance repair (confirmed by user — NOT a mistake; original
