@@ -315,6 +315,38 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
   gap (if any) reflects a real distinct search intent or just generic phrasing, and if real but
   low-volume, close it with a small supporting FAQ rather than a new page or a title/H1 change.
 
+## Samsung Dishwasher page added, same validated-gap pattern as GE (2026-12-22)
+
+- **Request was "new article, use the GitHub SEO-Skills repo" with no topic given.** Re-read the
+  repo's `content-strategy` skill (information-gain gate: before writing, state one sentence on
+  what it adds that existing top results don't have — if you can't, don't write it) and replicated
+  the exact GE-dishwasher gap pattern from 2026-12-18 against the brand × appliance-type matrix:
+  confirmed via direct DB query that Samsung has fridge/washer/oven/dryer brand-specific posts but
+  **no dishwasher post**, matching a real (if small) earlier GSC signal (`samsung dishwasher
+  repairman`, 1 impression). Built `samsung-dishwasher-repair-hobart` (post 1011) as a plain
+  Gutenberg `post` (category 3, auto-schema via `hac-blog.php` — no manual JSON-LD needed), same
+  ~300-330 word sibling template as GE: quick-answer intro, "Common Samsung Dishwasher Faults" H2
+  linking to the existing generic troubleshooting guides (not draining, won't start, not cleaning,
+  leaking, info codes on display), a "why brand-specific experience matters" paragraph, 2-question
+  FAQ via `hac_faq` postmeta. Facts (5C/5E/OC/OE drain-overflow codes, Waterwall spray-arm reflector
+  fault, Child Lock/Delay Start false-"won't start" causes, LC/LE leak code, 4C/4E water-supply code)
+  pulled from a WebSearch (samsung.com support pages, ifixit.com), not invented. Cache-cleared and
+  live-verified (code 200, schema valid: Article + BreadcrumbList + FAQPage).
+- **Linked from the brand hub page** (`appliance-brand-repairs-hobart`, post 553) same as every
+  other brand guide: added "Samsung (dedicated Samsung guide)" to the Dishwashers table row, and
+  appended a cross-link sentence to the existing "Do you fix Samsung washing machines?" FAQ answer
+  ("See our Samsung dishwasher repair guide for dishwasher-specific faults."). Both confirmed live.
+- **Gotcha hit again while editing post 553's `post_content`:** a `str_replace` built with a
+  manually-constructed em-dash (`chr(226).chr(128).chr(148)`) silently failed to match
+  (`strpos === false`) even though it visually looked identical to the live text. **Fix pattern:**
+  when a plain-Gutenberg (non-Elementor) `post_content` string-replace silently doesn't match,
+  don't keep guessing the encoding — do a direct substring read of the live `post_content` around
+  the target text first and copy the exact bytes (em-dash included) into the old-string, rather
+  than reconstructing special characters by hand. This is the Gutenberg-content equivalent of the
+  `_elementor_data` JSON-decode-first discipline already documented above — exact-byte matching
+  against guessed encodings keeps failing silently across this whole engagement, whichever storage
+  format is involved.
+
 ## History / context notes
 
 - Business: Hobart, **Indiana, USA** appliance repair (confirmed by user — NOT a mistake; original
