@@ -45,6 +45,11 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
     mat karo. GSC data aur third-party estimates ko clearly alag label karo.
 13. **Internal linking:** har naya page hub (service page / blog index / related hub) se
     cross-link hona chahiye — orphan page kabhi na chhorna.
+14. **Local contractor rule (user, 2026-12-22):** har city page par likho ke USI shehar ke local
+    contractor ghar aa kar visit, diagnose aur repair karte hain, "one call away". City pages par
+    "technicians based in / travel from Hobart" ya "not a subcontractor" kabhi mat likho. Lekin us
+    shehar mein office ya address ka daawa bhi mat karo: asli NAP (Hobart) footer aur schema mein
+    waisa hi rahega. 15 city pages + service-areas par apply ho chuka hai.
 
 ## Process checklist (har content task pe apply karo, bina poochay)
 
@@ -361,9 +366,8 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
 - `/appliance-repair-kokomo/` (page 1017, cloned from Charlestown 1006), linked from service-areas
   (709). One page only: Keyword Planner shows a single demand pool ("appliance repair kokomo", 210/mo
   US); separate appliance/brand pages for Kokomo have no measurable demand and would cannibalize.
-- The page openly says the business is based in Hobart and travels by appointment. Never imply a
-  Kokomo office or promise same-day there.
-- User confirmed 2026-12-22: technician does go to Kokomo, visits are by appointment, and the visit fee
+- Never imply a Kokomo office or promise same-day there. Contractors are local (see rule 14).
+- User confirmed 2026-12-22: Kokomo is served, visits are by appointment, and the visit fee
   is credited toward the repair. The fee AMOUNT is not known; never state one.
 - Page also targets kitchen appliance repair and vacuum repair (own H2 + FAQ each), at user's request.
 - Local angle: Kokomo water ~21-23 gpg (Culligan citing Indiana American Water 2025 report).
@@ -377,9 +381,8 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
   Kokomo. Demand: "appliance repair muncie" 210/mo US; "washing machine repair muncie" 10; rest no data.
 - Unique angle: Ball State rentals (tenant vs landlord, IC 32-31-8-5, turnover checklist) and 22 gpg
   water (Indiana American Water sheet). Only ~5% 7-word overlap with Kokomo; keep that bar for new cities.
-- User confirmed 2026-12-22: Muncie has the company's own LOCAL contractors who do home visits, so the
-  page says technicians are local (office in Hobart). Do not claim a Muncie office or address. This was
-  said about Muncie only; Kokomo still says the technician travels from Hobart.
+- User confirmed 2026-12-22: Muncie has the company's own LOCAL contractors who do home visits, see
+  rule 14. Do not claim a Muncie office or address.
 - Vacuum has strong local rivals (T&H Sweeper, Mann's).
 
 ## History / context notes
