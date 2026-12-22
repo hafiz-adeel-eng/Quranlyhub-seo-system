@@ -371,6 +371,15 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
   and was orphaned, both fixed. Do not add BreadcrumbList by hand: the site already emits one.
 - Do not fetch sites this session's network blocks by routing through the client's WordPress server.
 
+## Muncie page built (2026-12-22)
+
+- `/appliance-repair-muncie/` (page 1022, cloned from Kokomo 1017), linked from service-areas (709) and
+  Kokomo. Demand: "appliance repair muncie" 210/mo US; "washing machine repair muncie" 10; rest no data.
+- Unique angle: Ball State rentals (tenant vs landlord, IC 32-31-8-5, turnover checklist) and 22 gpg
+  water (Indiana American Water sheet). Only ~5% 7-word overlap with Kokomo; keep that bar for new cities.
+- User asked for it "same as Kokomo", so appointment + credited visit fee wording was reused; service in
+  Muncie itself was not separately confirmed. Vacuum has strong local rivals (T&H Sweeper, Mann's).
+
 ## History / context notes
 
 - Business: Hobart, **Indiana, USA** appliance repair (confirmed by user — NOT a mistake; original
