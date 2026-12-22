@@ -362,7 +362,10 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
   (709). One page only: Keyword Planner shows a single demand pool ("appliance repair kokomo", 210/mo
   US); separate appliance/brand pages for Kokomo have no measurable demand and would cannibalize.
 - The page openly says the business is based in Hobart and travels by appointment. Never imply a
-  Kokomo office or promise same-day there. The visit fee is unstated because the user has not given it.
+  Kokomo office or promise same-day there.
+- User confirmed 2026-12-22: technician does go to Kokomo, visits are by appointment, and the visit fee
+  is credited toward the repair. The fee AMOUNT is not known; never state one.
+- Page also targets kitchen appliance repair and vacuum repair (own H2 + FAQ each), at user's request.
 - Local angle: Kokomo water ~21-23 gpg (Culligan citing Indiana American Water 2025 report).
 - Content HTML widget `6c0ebb1` must be wrapped in `<div class='acx'>`; Charlestown was missing it
   and was orphaned, both fixed. Do not add BreadcrumbList by hand: the site already emits one.
