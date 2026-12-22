@@ -371,12 +371,12 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
   US); separate appliance/brand pages for Kokomo have no measurable demand and would cannibalize.
 - Never imply a Kokomo office or promise same-day there. Contractors are local (see rule 14).
 - User confirmed 2026-12-22: Kokomo is served, visits are by appointment, and the visit fee
-  is credited toward the repair. The fee AMOUNT is not known; never state one.
+  is credited toward the repair. Never print the fee amount: user wants customers to ask on the call (all cities).
 - Page also targets kitchen appliance repair and vacuum repair (own H2 + FAQ each), at user's request.
 - 2026-12-22: user's Kokomo Keyword Planner CSV (710 terms, 44 out of scope) clustered onto this page:
   refrigerator promoted to H2; added gas/electric stove, compressor, ice maker, cost, home visit vs
   shop, and maintenance sections. All in-scope terms sit in the 10-100 bucket ("50"). "Air cooler
-  repair" 500 (+900%) is out of scope. Commercial in Kokomo is NOT confirmed by the user yet.
+  repair" 500 (+900%) is out of scope. Commercial in Kokomo confirmed by the user 2026-12-22; section added.
 - No separate appliance+city pages (user agreed 2026-12-22): city page links to the main service pages.
 - Local angle: Kokomo water ~21-23 gpg (Culligan citing Indiana American Water 2025 report).
 - Content HTML widget `6c0ebb1` must be wrapped in `<div class='acx'>`; Charlestown was missing it
