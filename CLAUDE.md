@@ -362,6 +362,11 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
 - Google Ads Keyword Planner, avg monthly searches, "appliance repair <city>": Kokomo 210, Muncie
   210, Valparaiso 210 (page exists), Terre Haute 140, Anderson 140, Hammond 90, Richmond 90, Marion
   70, La Porte 50 + 30, Michigan City 40. Bids in that account are PKR, not USD.
+- More volumes (same tool, US): Fort Wayne 720, Evansville 480, Bloomington 390, Lafayette 320, Carmel
+  260, Fishers 210, South Bend 170, Greenwood 170, Columbus 140, Noblesville 140, Elkhart 110, Goshen 90,
+  New Albany 90, Jeffersonville/Mishawaka/Greenfield/Martinsville/Avon 70, Indianapolis 1,300.
+  Strong rivals seen: Bloomington (Mr. Appliance 859 five-star), South Bend (A1, 4.9 from 234 Google).
+  Suggested order: Anderson, Lafayette, Evansville, Columbus, Richmond.
 - Best match for "weak reviews + new sites": Kokomo. Closest to Hobart: Michigan City / La Porte.
 - Google Business Profile ratings and DR/DA were NOT verified (no tool access); third-party
   directory ratings and RDAP domain ages were used. Check Google Maps before building.
