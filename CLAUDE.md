@@ -414,6 +414,9 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
   Its "500" is the 100-1,000 bucket; exact figures: washing machine repair 170 (falling: 260 in Jan to
   30 in Nov), appliance repair near me 110, appliance repair terre haute 110 (140 US-wide),
   refrigerator repair 70. To identify an unlabelled CSV, match its bids against planner locations.
+- Second CSV (509 "appliance repair" modifier terms, same DMA) added emergency/same-day, affordable,
+  maintenance and "reliable" wording. The 7 in-scope "500" rows are one 110/mo pool. Never claim
+  "certified", "licensed" or "authorized": the user has not confirmed any.
 - Service, commercial cover and local contractors here were assumed from "same way as the others";
   not separately confirmed by the user.
 
