@@ -383,6 +383,10 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
   water (Indiana American Water sheet). Only ~5% 7-word overlap with Kokomo; keep that bar for new cities.
 - User confirmed 2026-12-22: Muncie has the company's own LOCAL contractors who do home visits, see
   rule 14. Do not claim a Muncie office or address.
+- 2026-12-22: user's Keyword Planner CSV (710 terms, bids match the Muncie geography) targeted on this
+  one page. Its "50" is the 10-100/month bucket, not a real volume of 50. Added ice maker, gas stove,
+  same-day/emergency, commercial, cost and part-replacement sections. Excluded: AC/HVAC, exhaust fan,
+  water heater, rival business names, DIY part shopping. Never print repair prices without user figures.
 - Vacuum has strong local rivals (T&H Sweeper, Mann's).
 
 ## History / context notes
