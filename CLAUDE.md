@@ -405,6 +405,18 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
 - User confirmed 2026-12-22: Muncie contractors also repair commercial appliances.
 - Vacuum has strong local rivals (T&H Sweeper, Mann's).
 
+## Terre Haute page built (2026-12-22)
+
+- `/appliance-repair-terre-haute/` (page 1027), linked from service-areas, Kokomo and Muncie. No boxes.
+  Text overlap 1-2% with Kokomo/Muncie. Angle: Wabash flood/power-cut advice, ZIP-by-ZIP homes, propane
+  conversion, symptom-first washer help, "what a good visit looks like" (answers rivals' bad reviews).
+- User's CSV matches the Terre Haute DMA (Keyword Planner location ID `200581`), wider than the city.
+  Its "500" is the 100-1,000 bucket; exact figures: washing machine repair 170 (falling: 260 in Jan to
+  30 in Nov), appliance repair near me 110, appliance repair terre haute 110 (140 US-wide),
+  refrigerator repair 70. To identify an unlabelled CSV, match its bids against planner locations.
+- Service, commercial cover and local contractors here were assumed from "same way as the others";
+  not separately confirmed by the user.
+
 ## Sitemap (2026-12-22)
 
 - Official sitemap: `/sitemap_index.xml` (Rank Math, auto-updating; 113 published URLs + 4 categories,
