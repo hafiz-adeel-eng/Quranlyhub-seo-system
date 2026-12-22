@@ -50,6 +50,9 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
     "technicians based in / travel from Hobart" ya "not a subcontractor" kabhi mat likho. Lekin us
     shehar mein office ya address ka daawa bhi mat karo: asli NAP (Hobart) footer aur schema mein
     waisa hi rahega. 15 city pages + service-areas par apply ho chuka hai.
+15. **Unrelated keywords rule (user, 2026-12-22):** Keyword Planner export mein se sirf apni services
+    ke keywords lo. "Mobile repair / mobile appliance repair", AC, HVAC, furnace, water heater, air
+    cooler, exhaust fan, TV waghera aur doosri companies ke naam kabhi page par shamil mat karo.
 
 ## Process checklist (har content task pe apply karo, bina poochay)
 
