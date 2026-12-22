@@ -420,6 +420,12 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
 - User confirmed 2026-12-22: Terre Haute has local contractors, they repair commercial appliances too,
   and the visit fee is credited toward the repair.
 
+## Service page to city page links (2026-12-22)
+
+- All 6 core service pages link to Kokomo, Muncie and Terre Haute with appliance-specific anchors, in a
+  plain line under the area pills (last text widget of the areas section: 704eead, b6b5625, 95ee59c,
+  0019667, 034be29, a63dfdf). Add every new city page there too.
+
 ## Sitemap (2026-12-22)
 
 - Official sitemap: `/sitemap_index.xml` (Rank Math, auto-updating; 113 published URLs + 4 categories,
