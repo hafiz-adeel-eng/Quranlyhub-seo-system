@@ -417,8 +417,8 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
 - Second CSV (509 "appliance repair" modifier terms, same DMA) added emergency/same-day, affordable,
   maintenance and "reliable" wording. The 7 in-scope "500" rows are one 110/mo pool. Never claim
   "certified", "licensed" or "authorized": the user has not confirmed any.
-- Service, commercial cover and local contractors here were assumed from "same way as the others";
-  not separately confirmed by the user.
+- User confirmed 2026-12-22: Terre Haute has local contractors, they repair commercial appliances too,
+  and the visit fee is credited toward the repair.
 
 ## Sitemap (2026-12-22)
 
