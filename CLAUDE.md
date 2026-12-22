@@ -53,6 +53,9 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
 15. **Unrelated keywords rule (user, 2026-12-22):** Keyword Planner export mein se sirf apni services
     ke keywords lo. "Mobile repair / mobile appliance repair", AC, HVAC, furnace, water heater, air
     cooler, exhaust fan, TV waghera aur doosri companies ke naam kabhi page par shamil mat karo.
+16. **No boxes in city pages (user, 2026-12-22):** Kokomo aur Muncie se tables, coloured "quick" box
+    aur navy callbox hata diye; content sada paragraph/bullet list mein hai. Naye city pages par bhi
+    boxes/tables mat lagao. (Purana version options `hac_box_backup_1017` / `_1022` mein hai.)
 
 ## Process checklist (har content task pe apply karo, bina poochay)
 
