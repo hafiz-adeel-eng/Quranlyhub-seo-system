@@ -336,16 +336,25 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
   other brand guide: added "Samsung (dedicated Samsung guide)" to the Dishwashers table row, and
   appended a cross-link sentence to the existing "Do you fix Samsung washing machines?" FAQ answer
   ("See our Samsung dishwasher repair guide for dishwasher-specific faults."). Both confirmed live.
-- **Gotcha hit again while editing post 553's `post_content`:** a `str_replace` built with a
-  manually-constructed em-dash (`chr(226).chr(128).chr(148)`) silently failed to match
-  (`strpos === false`) even though it visually looked identical to the live text. **Fix pattern:**
-  when a plain-Gutenberg (non-Elementor) `post_content` string-replace silently doesn't match,
-  don't keep guessing the encoding — do a direct substring read of the live `post_content` around
-  the target text first and copy the exact bytes (em-dash included) into the old-string, rather
-  than reconstructing special characters by hand. This is the Gutenberg-content equivalent of the
-  `_elementor_data` JSON-decode-first discipline already documented above — exact-byte matching
-  against guessed encodings keeps failing silently across this whole engagement, whichever storage
-  format is involved.
+- **Post 553 `str_replace` note (corrected 2026-12-22):** the first replace missed, but a retry with
+  the same `chr(226).chr(128).chr(148)` em-dash matched, so the em-dash was not the cause (cause
+  not established). When a replace misses, read the live substring and check whitespace/newlines.
+
+## Brand colour (2026-12-22)
+
+- Navy is `#021131` (Elementor kit "Primary", `HAC_NAVY` in `hac-blog.php`). Never use another blue.
+  Sitewide scan found one stray, `#0B2A4A` in `novamira-sandbox/hac-sticky-call.php`, now fixed.
+- User chose to keep blog CTA buttons orange (they sit on a navy box).
+
+## Indiana expansion research (2026-12-22, research only, nothing built)
+
+- Google Ads Keyword Planner, avg monthly searches, "appliance repair <city>": Kokomo 210, Muncie
+  210, Valparaiso 210 (page exists), Terre Haute 140, Anderson 140, Hammond 90, Richmond 90, Marion
+  70, La Porte 50 + 30, Michigan City 40. Bids in that account are PKR, not USD.
+- Best match for "weak reviews + new sites": Kokomo. Closest to Hobart: Michigan City / La Porte.
+- Google Business Profile ratings and DR/DA were NOT verified (no tool access); third-party
+  directory ratings and RDAP domain ages were used. Check Google Maps before building.
+- Do not build pages for a city until the user confirms the business really serves it.
 
 ## History / context notes
 
