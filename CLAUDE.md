@@ -392,6 +392,10 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
   one page. Its "50" is the 10-100/month bucket, not a real volume of 50. Added ice maker, gas stove,
   same-day/emergency, commercial, cost and part-replacement sections. Excluded: AC/HVAC, exhaust fan,
   water heater, rival business names, DIY part shopping. Never print repair prices without user figures.
+- Muncie depth pass 2026-12-22 (same method as Kokomo): at-a-glance table, refrigerator H2, washer door
+  seal, brand links, older-home section (median ~1963, ~48% renters), commercial fault table, free
+  recycling at East Central Recycling (Muncie Sanitary District). Rising YoY terms in its CSV:
+  commercial, ice maker, gas stove, washer seal, same-day/24-hour.
 - User confirmed 2026-12-22: Muncie contractors also repair commercial appliances.
 - Vacuum has strong local rivals (T&H Sweeper, Mann's).
 
