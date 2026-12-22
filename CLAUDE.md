@@ -405,6 +405,12 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
 - User confirmed 2026-12-22: Muncie contractors also repair commercial appliances.
 - Vacuum has strong local rivals (T&H Sweeper, Mann's).
 
+## Sitemap (2026-12-22)
+
+- Official sitemap: `/sitemap_index.xml` (Rank Math, auto-updating; 113 published URLs + 4 categories,
+  none missing). `/sitemap.xml` was 404, now 301 to it via Rank Math Redirections. Never upload a static
+  crawler-made sitemap: the user's file had the same URLs plus 8 `/page/N/` archive pages and goes stale.
+
 ## History / context notes
 
 - Business: Hobart, **Indiana, USA** appliance repair (confirmed by user — NOT a mistake; original
