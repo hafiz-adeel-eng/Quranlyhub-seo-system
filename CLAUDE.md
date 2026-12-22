@@ -377,8 +377,10 @@ add kar dena (is file ko update karna) taake permanently yaad rahe.
   Kokomo. Demand: "appliance repair muncie" 210/mo US; "washing machine repair muncie" 10; rest no data.
 - Unique angle: Ball State rentals (tenant vs landlord, IC 32-31-8-5, turnover checklist) and 22 gpg
   water (Indiana American Water sheet). Only ~5% 7-word overlap with Kokomo; keep that bar for new cities.
-- User asked for it "same as Kokomo", so appointment + credited visit fee wording was reused; service in
-  Muncie itself was not separately confirmed. Vacuum has strong local rivals (T&H Sweeper, Mann's).
+- User confirmed 2026-12-22: Muncie has the company's own LOCAL contractors who do home visits, so the
+  page says technicians are local (office in Hobart). Do not claim a Muncie office or address. This was
+  said about Muncie only; Kokomo still says the technician travels from Hobart.
+- Vacuum has strong local rivals (T&H Sweeper, Mann's).
 
 ## History / context notes
 
